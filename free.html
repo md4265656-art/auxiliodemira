@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>niel.kksj</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial, sans-serif;
+}
+
+.panel-wrapper{
+  display:flex;
+  background:linear-gradient(180deg,#120014,#000);
+  border-radius:20px;
+  box-shadow:0 0 30px #ff0077;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:55px;
+  background:#0b0b0b;
+  border-radius:20px 0 0 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:10px 0;
+  gap:12px;
+}
+
+.side-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#111;
+  color:#ff2b8a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 0 8px #ff0077;
+  font-size:16px;
+}
+
+.side-btn.active{
+  background:#ff0077;
+  color:#fff;
+}
+
+/* PANEL */
+.panel{
+  width:260px;
+  padding:15px;
+  color:#fff;
+}
+
+/* HEADER */
+.panel-header{
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  letter-spacing:1px;
+  color:#ff2b8a;
+  margin-bottom:14px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(255,0,119,0.3);
+  text-shadow:0 0 8px #ff0077;
+}
+
+/* TITLES */
+.title{
+  color:#ff2b8a;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+/* OPTIONS */
+.option{
+  background:#111;
+  border-radius:12px;
+  padding:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.toggle{
+  width:40px;
+  height:20px;
+  background:#333;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+}
+
+.toggle::after{
+  content:"";
+  width:14px;
+  height:14px;
+  background:#ff0077;
+  border-radius:50%;
+  position:absolute;
+  top:3px;
+  left:3px;
+  transition:.2s;
+}
+
+.toggle.active{
+  background:#ff0077;
+}
+
+.toggle.active::after{
+  left:23px;
+  background:#fff;
+}
+
+/* RANGE */
+input[type="range"]{
+  width:100%;
+  margin-top:6px;
+}
+
+/* BUTTONS */
+.launch-btn{
+  display:none;
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:10px;
+  border:1px solid #ff0077;
+  background:transparent;
+  color:#ff2b8a;
+  font-weight:bold;
+  box-shadow:0 0 10px #ff0077;
+  cursor:pointer;
+}
+
+/* TABS */
+.tab{display:none;}
+.tab.active{display:block;}
+</style>
+</head>
+
+<body>
+
+<div class="panel-wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="side-btn active" onclick="openTab(event,'aim')">🎯</div>
+    <div class="side-btn" onclick="openTab(event,'esp')">👁️</div>
+    <div class="side-btn" onclick="openTab(event,'extra')">⚙️</div>
+    <div class="side-btn" onclick="openTab(event,'fire')">🔥</div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+
+    <!-- HEADER -->
+    <div class="panel-header">niel.kksj</div>
+
+    <!-- AIM -->
+    <div id="aim" class="tab active">
+      <div class="title">AIMBOT</div>
+      <div class="option"><span>Aimbot</span><div class="toggle" onclick="toggle(this)"></div></div>
+      <div class="option"><span>Aumentar Precisão</span><div class="toggle" onclick="toggle(this)"></div></div>
+      <span>FOV</span>
+      <input type="range" min="1" max="30" value="13">
+    </div>
+
+    <!-- ESP -->
+    <div id="esp" class="tab">
+      <div class="title">ESP</div>
+      <div class="option"><span>ESP Linha</span><div class="toggle" onclick="toggle(this)"></div></div>
+      <div class="option"><span>ESP Caixa</span><div class="toggle" onclick="toggle(this)"></div></div>
+      <div class="option"><span>Nome Inimigo</span><div class="toggle" onclick="toggle(this)"></div></div>
+    </div>
+
+    <!-- EXTRAS -->
+    <div id="extra" class="tab">
+      <div class="title">EXTRAS</div>
+      <div class="option"><span>FPS Boost</span><div class="toggle" onclick="toggle(this)"></div></div>
+      <div class="option"><span>Precisão HD</span><div class="toggle" onclick="toggle(this)"></div></div>
+      <div class="option"><span>Modo Pro</span><div class="toggle" onclick="toggle(this)"></div></div>
+    </div>
+
+    <!-- FIRE -->
+    <div id="fire" class="tab">
+      <div class="title">🔥 NOVAS OPÇÕES</div>
+
+      <div class="option"><span>Aggressive Aim</span><div class="toggle fire-toggle" onclick="toggleFire(this)"></div></div>
+      <div class="option"><span>Head Priority</span><div class="toggle fire-toggle" onclick="toggleFire(this)"></div></div>
+      <div class="option"><span>Reação Rápida</span><div class="toggle fire-toggle" onclick="toggleFire(this)"></div></div>
+      <div class="option"><span>Modo Rage</span><div class="toggle fire-toggle" onclick="toggleFire(this)"></div></div>
+
+      <button id="ffmax" class="launch-btn" onclick="openFFMax()">FREE FIRE MAX</button>
+      <button id="ff" class="launch-btn" onclick="openFF()">FREE FIRE NORMAL</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggle(el){
+  el.classList.toggle("active");
+}
+
+function toggleFire(el){
+  el.classList.toggle("active");
+  checkFireUnlock();
+}
+
+function checkFireUnlock(){
+  const toggles = document.querySelectorAll(".fire-toggle");
+  const allOn = [...toggles].every(t => t.classList.contains("active"));
+  document.getElementById("ffmax").style.display = allOn ? "block" : "none";
+  document.getElementById("ff").style.display = allOn ? "block" : "none";
+}
+
+function openTab(evt, tab){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById(tab).classList.add("active");
+  document.querySelectorAll(".side-btn").forEach(b=>b.classList.remove("active"));
+  evt.currentTarget.classList.add("active");
+}
+
+function openFFMax(){
+  window.location.href =
+    "intent://com.dts.freefiremax/#Intent;scheme=package;package=com.dts.freefiremax;end";
+}
+
+function openFF(){
+  window.location.href =
+    "intent://com.dts.freefire/#Intent;scheme=package;package=com.dts.freefire;end";
+}
+</script>
+
+</body>
+</html>
